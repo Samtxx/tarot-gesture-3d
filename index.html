@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神秘塔罗 - 手势控制3D占卜</title>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 背景粒子容器 -->
+        <div id="particles-bg"></div>
+        
+        <!-- 主菜单 -->
+        <div id="main-menu" class="menu-screen">
+            <div class="menu-container glass">
+                <h1 class="title">神秘塔罗</h1>
+                <p class="subtitle">手势控制 · 3D占卜体验</p>
+                <div class="gesture-hint">
+                    <span>✋</span>
+                    <p>启用摄像头以使用手势控制</p>
+                </div>
+                <button id="start-btn" class="magic-btn">开始占卜</button>
+            </div>
+        </div>
+
+        <!-- 牌阵选择 -->
+        <div id="spread-select" class="menu-screen hidden">
+            <div class="spread-container glass">
+                <h2>选择牌阵</h2>
+                <div class="spread-grid">
+                    <div class="spread-card glass" data-spread="single">
+                        <div class="spread-icon">1</div>
+                        <h3>单牌占卜</h3>
+                        <p>每日一占，直击核心</p>
+                    </div>
+                    <div class="spread-card glass" data-spread="three">
+                        <div class="spread-icon">3</div>
+                        <h3>三牌阵</h3>
+                        <p>过去·现在·未来</p>
+                    </div>
+                    <div class="spread-card glass" data-spread="celtic">
+                        <div class="spread-icon">✦</div>
+                        <h3>凯尔特十字</h3>
+                        <p>经典全面占卜</p>
+                    </div>
+                    <div class="spread-card glass" data-spread="love">
+                        <div class="spread-icon">♥</div>
+                        <h3>爱情牌阵</h3>
+                        <p>感情关系解读</p>
+                    </div>
+                </div>
+                <button id="back-btn" class="magic-btn secondary">返回</button>
+            </div>
+        </div>
+
+        <!-- 3D场景容器 -->
+        <div id="scene-container" class="hidden">
+            <canvas id="three-canvas"></canvas>
+            <video id="webcam" autoplay playsinline></video>
+            <canvas id="hand-canvas"></canvas>
+        </div>
+
+        <!-- 手势提示UI -->
+        <div id="gesture-ui" class="hidden">
+            <div class="gesture-status glass">
+                <div id="hand-status" class="status-item">
+                    <span class="status-icon">👋</span>
+                    <span>等待手势...</span>
+                </div>
+                <div id="gesture-action" class="status-item">
+                    <span class="status-icon">✨</span>
+                    <span>左右滑动选择卡牌</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 卡牌结果展示 -->
+        <div id="result-screen" class="menu-screen hidden">
+            <div class="result-container glass">
+                <h2 id="result-title">占卜结果</h2>
+                <div id="result-cards"></div>
+                <div id="result-meaning" class="meaning-text"></div>
+                <button id="restart-btn" class="magic-btn">再次占卜</button>
+            </div>
+        </div>
+
+        <!-- 加载遮罩 -->
+        <div id="loading" class="loading-overlay hidden">
+            <div class="loader">
+                <div class="magic-circle"></div>
+                <p>正在召唤神秘力量...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

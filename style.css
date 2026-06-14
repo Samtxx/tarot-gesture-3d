@@ -1,0 +1,534 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #1a1a2e;
+    --secondary: #16213e;
+    --accent: #e94560;
+    --gold: #d4af37;
+    --purple: #6c5ce7;
+    --magic-blue: #00d4ff;
+    --text-primary: #f8f9fa;
+    --text-secondary: #b8c1ec;
+}
+
+body {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    background: linear-gradient(135deg, #0c0c1e 0%, #1a1a2e 50%, #16213e 100%);
+    min-height: 100vh;
+    overflow: hidden;
+    color: var(--text-primary);
+}
+
+#app {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+/* 背景粒子 */
+#particles-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, var(--magic-blue) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 8s infinite ease-in-out;
+    opacity: 0.6;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+    50% { transform: translateY(-30px) translateX(15px); opacity: 0.8; }
+}
+
+/* 玻璃拟态效果 */
+.glass {
+    background: rgba(26, 26, 46, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* 菜单屏幕 */
+.menu-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.menu-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.95);
+}
+
+.menu-container {
+    padding: 3rem;
+    border-radius: 24px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+}
+
+.title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--magic-blue) 50%, var(--purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+    letter-spacing: 4px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    letter-spacing: 2px;
+}
+
+.gesture-hint {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    border-radius: 16px;
+    background: rgba(108, 92, 231, 0.2);
+    border: 1px solid rgba(108, 92, 231, 0.3);
+}
+
+.gesture-hint span {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.gesture-hint p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* 魔法按钮 */
+.magic-btn {
+    position: relative;
+    padding: 1rem 3rem;
+    font-size: 1.1rem;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--text-primary);
+    background: linear-gradient(135deg, var(--purple) 0%, var(--accent) 100%);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    letter-spacing: 2px;
+}
+
+.magic-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.magic-btn:hover::before {
+    left: 100%;
+}
+
+.magic-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 40px rgba(108, 92, 231, 0.4);
+}
+
+.magic-btn.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 1rem;
+}
+
+.magic-btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* 牌阵选择 */
+.spread-container {
+    padding: 2.5rem;
+    border-radius: 24px;
+    max-width: 800px;
+    width: 95%;
+}
+
+.spread-container h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, var(--gold), var(--magic-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.spread-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.spread-card {
+    padding: 1.5rem;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.spread-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    background: rgba(108, 92, 231, 0.3);
+    border-color: var(--purple);
+}
+
+.spread-card.selected {
+    background: rgba(108, 92, 231, 0.4);
+    border-color: var(--magic-blue);
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+}
+
+.spread-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--gold);
+}
+
+.spread-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.spread-card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* 3D场景容器 */
+#scene-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 50;
+}
+
+#scene-container.hidden {
+    display: none;
+}
+
+#three-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#webcam {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 180px;
+    height: 135px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid rgba(108, 92, 231, 0.5);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    z-index: 60;
+    transform: scaleX(-1);
+}
+
+#hand-canvas {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 180px;
+    height: 135px;
+    border-radius: 12px;
+    z-index: 61;
+    transform: scaleX(-1);
+    pointer-events: none;
+}
+
+/* 手势状态UI */
+#gesture-ui {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 70;
+}
+
+#gesture-ui.hidden {
+    display: none;
+}
+
+.gesture-status {
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.status-icon {
+    font-size: 1.3rem;
+}
+
+/* 结果屏幕 */
+.result-container {
+    padding: 2.5rem;
+    border-radius: 24px;
+    max-width: 900px;
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.result-container h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, var(--gold), var(--magic-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+#result-cards {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.result-card {
+    width: 140px;
+    height: 220px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2a2a4a, #1a1a3a);
+    border: 2px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    animation: cardReveal 0.8s ease forwards;
+    opacity: 0;
+}
+
+@keyframes cardReveal {
+    from { opacity: 0; transform: rotateY(180deg) scale(0.8); }
+    to { opacity: 1; transform: rotateY(0) scale(1); }
+}
+
+.result-card:nth-child(1) { animation-delay: 0.1s; }
+.result-card:nth-child(2) { animation-delay: 0.2s; }
+.result-card:nth-child(3) { animation-delay: 0.3s; }
+.result-card:nth-child(4) { animation-delay: 0.4s; }
+
+.result-card .card-symbol {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.result-card .card-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.result-card .card-position {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 0.3rem;
+}
+
+.meaning-text {
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+/* 加载动画 */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(12, 12, 30, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+}
+
+.loading-overlay.hidden {
+    display: none;
+}
+
+.loader {
+    text-align: center;
+}
+
+.magic-circle {
+    width: 80px;
+    height: 80px;
+    border: 3px solid transparent;
+    border-top-color: var(--magic-blue);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1.5rem;
+    position: relative;
+}
+
+.magic-circle::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border: 3px solid transparent;
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite reverse;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loader p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+}
+
+/* 粒子魔法效果 */
+.magic-particle {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+    animation: magicFade 1.5s ease-out forwards;
+}
+
+@keyframes magicFade {
+    0% {
+        opacity: 1;
+        transform: scale(1) translate(0, 0);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) translate(var(--tx), var(--ty));
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5rem;
+    }
+    
+    .spread-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .menu-container,
+    .spread-container {
+        padding: 2rem 1.5rem;
+    }
+    
+    #webcam,
+    #hand-canvas {
+        width: 120px;
+        height: 90px;
+        bottom: 10px;
+        right: 10px;
+    }
+    
+    .gesture-status {
+        padding: 0.8rem 1.2rem;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .status-item {
+        font-size: 0.85rem;
+    }
+    
+    .result-card {
+        width: 110px;
+        height: 170px;
+    }
+    
+    .result-card .card-symbol {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .magic-btn {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+    }
+}
